@@ -1,1 +1,1 @@
-"# Proyecto-Tienda-de-Componentes" 
+"# Proyecto tienda de componentes" 
