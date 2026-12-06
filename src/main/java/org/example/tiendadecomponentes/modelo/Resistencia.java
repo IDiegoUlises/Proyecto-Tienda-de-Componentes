@@ -11,7 +11,7 @@ public class Resistencia extends ModeloComponente{
     }
 
     public Resistencia(String estadoComponente, String marcaComponente, String nombreComponente, String tipoComponente, String tipoEncapsulado, int valorResistencia, int tolerancia, int voltajeMaximo) {
-        super(estadoComponente, marcaComponente, nombreComponente);
+        super(estadoComponente, nombreComponente);
         this.tipoEncapsulado = tipoEncapsulado;
         this.valorResistencia = valorResistencia;
         this.tolerancia = tolerancia;

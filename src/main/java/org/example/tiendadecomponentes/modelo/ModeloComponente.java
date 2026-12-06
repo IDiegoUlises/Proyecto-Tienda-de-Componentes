@@ -6,17 +6,25 @@ package org.example.tiendadecomponentes.modelo;
 public abstract class ModeloComponente {
 
 private String nombreComponente;
-private String identificadorID;
 private String tipoComponente;
 private String estadoComponente;
 private String marcaComponente;
 
-    public ModeloComponente(String estadoComponente, String identificadorID, String marcaComponente) {
+private int id;
+
+    public ModeloComponente(String estadoComponente, String marcaComponente) {
         this.estadoComponente = estadoComponente;
-        this.identificadorID = identificadorID;
         this.marcaComponente = marcaComponente;
         this.nombreComponente = nombreComponente;
         this.tipoComponente = tipoComponente;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public ModeloComponente() {
@@ -30,13 +38,6 @@ private String marcaComponente;
         this.estadoComponente = estadoComponente;
     }
 
-    public String getIdentificadorID() {
-        return identificadorID;
-    }
-
-    public void setIdentificadorID(String identificadorID) {
-        this.identificadorID = identificadorID;
-    }
 
     public String getMarcaComponente() {
         return marcaComponente;

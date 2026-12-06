@@ -11,7 +11,7 @@ public class Bobina extends ModeloComponente{
     }
 
     public Bobina(String estadoComponente, String marcaComponente, String nombreComponente, String tipoComponente , String tipoEncapsulado, int tolerencia, int voltaje) {
-        super(estadoComponente, marcaComponente, nombreComponente);
+        super(estadoComponente, nombreComponente);
         this.tipoComponente = tipoComponente;
         this.tipoEncapsulado = tipoEncapsulado;
         this.tolerencia = tolerencia;
