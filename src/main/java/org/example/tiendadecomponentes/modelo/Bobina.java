@@ -2,29 +2,22 @@ package org.example.tiendadecomponentes.modelo;
 
 public class Bobina extends ModeloComponente{
 
-    private int inductancia;
     private int tolerencia;
     private int voltaje;
+    private String tipoComponente;
     private String tipoEncapsulado;
 
     public Bobina() {
     }
 
-    public Bobina(String estadoComponente, String identificadorID, String marcaComponente, String nombreComponente, String tipoComponente, int inductancia, String tipoEncapsulado, int tolerencia, int voltaje) {
-        super(estadoComponente, identificadorID, marcaComponente, nombreComponente, tipoComponente);
-        this.inductancia = inductancia;
+    public Bobina(String estadoComponente, String marcaComponente, String nombreComponente, String tipoComponente , String tipoEncapsulado, int tolerencia, int voltaje) {
+        super(estadoComponente, marcaComponente, nombreComponente);
+        this.tipoComponente = tipoComponente;
         this.tipoEncapsulado = tipoEncapsulado;
         this.tolerencia = tolerencia;
         this.voltaje = voltaje;
     }
 
-    public int getInductancia() {
-        return inductancia;
-    }
-
-    public void setInductancia(int inductancia) {
-        this.inductancia = inductancia;
-    }
 
     public String getTipoEncapsulado() {
         return tipoEncapsulado;
@@ -48,5 +41,15 @@ public class Bobina extends ModeloComponente{
 
     public void setVoltaje(int voltaje) {
         this.voltaje = voltaje;
+    }
+
+    @Override
+    public String getTipoComponente() {
+        return tipoComponente;
+    }
+
+    @Override
+    public void setTipoComponente(String tipoComponente) {
+        this.tipoComponente = tipoComponente;
     }
 }

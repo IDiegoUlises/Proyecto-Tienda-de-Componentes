@@ -1,6 +1,9 @@
 package org.example.tiendadecomponentes.dao;
 
+import org.example.tiendadecomponentes.controlador.ConexionBD;
+import org.example.tiendadecomponentes.modelo.Bobina;
 import org.example.tiendadecomponentes.modelo.ModeloComponente;
+import org.example.tiendadecomponentes.modelo.Resistencia;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -10,19 +13,24 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ImplementarDao implements componenteDao{
+
+    private static final int RESISTENCIA = 1;
+    private static final int BOBINA = 2;
+
+
     @Override
     public List<ModeloComponente> obtenerTodos() throws PersistenciaException {
 
         String sql = """
-SELECT id, id_tipo, codigo, duracion, cupo_maximo,
-entidad, evaluacion_al_dia,
-otorga_diploma, inscritos
-FROM curso
+SELECT id, id_tipo, nombre_componente, estado_componente,
+marca_componente, tipo_componente,
+tipo_encapsulado, valor_resistencia,voltaje,tolerancia
+FROM componente
 ORDER BY id
 """;
 
         //crea la lista que contiene las flotas
-        List<Curso> lista = new ArrayList<>();
+        List<ModeloComponente> lista = new ArrayList<>();
 
         //realiza la conexion y ejecuta el query
         try (Connection conn = ConexionBD.getConnection();
@@ -33,33 +41,44 @@ ORDER BY id
             while (rs.next()) {
                 int id = rs.getInt("id");
                 int idTipo = rs.getInt("id_tipo");
-                String codigo = rs.getString("codigo");
-                int duracion = rs.getInt("duracion");
-                int cupoMaximo = rs.getInt("cupo_maximo");
+                String nombreComponente = rs.getString("nombre_componente");
+                String tipoComponente = rs.getString("tipo_componente");
+                String estadoComponente = rs.getString("estado_componente");
+                String marcaComponente = rs.getString("marca_componente");
+
 
                 //se crea el objeto EvidenciaForense que contrendran la muestra toxina y registro encriptado
-                Curso curso;
+                ModeloComponente modeloComponente;
 
-                if (idTipo == CURSO_CERTIFICADO) {
-                    curso = new CursoCertificado(
-                            codigo,
-                            duracion,
-                            cupoMaximo,
-                            rs.getString("entidad"),
-                            rs.getBoolean("evaluacion_al_dia"),
-                            rs.getBoolean("otorga_diploma")
+
+                if (idTipo == RESISTENCIA) {
+                    modeloComponente = new Resistencia(
+                            estadoComponente,
+                            marcaComponente,
+                            nombreComponente,
+                            rs.getString("tipo_componente"),
+                            rs.getString("tipo_encapsulado"),
+                            rs.getInt("valor_resistencia"),
+                            rs.getInt("tolerancia"),
+                            rs.getInt("voltaje")
+
                     );
                 }
                 else {
-                    curso = new CursoLibre(
-                            codigo,
-                            duracion,
-                            cupoMaximo,
-                            rs.getInt("inscritos")
+                    modeloComponente = new Bobina(
+                            estadoComponente,
+                            marcaComponente,
+                            nombreComponente,
+                            tipoComponente,
+                            rs.getString("tipo_encapsulado"),
+                            rs.getInt("tolerancia"),
+                            rs.getInt("voltaje")
+
+
                     );
                 }
-                curso.setId(id);
-                lista.add(curso);
+                modeloComponente.setId(id);
+                lista.add(modeloComponente);
             }
             return lista;
 
