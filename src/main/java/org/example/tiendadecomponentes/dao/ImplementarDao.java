@@ -17,7 +17,7 @@ public class ImplementarDao implements componenteDao{
 
     @Override
     public void actualizar(ModeloComponente modeloComponente) throws PersistenciaException {
-        
+
     }
 
     @Override
