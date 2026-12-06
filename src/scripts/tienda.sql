@@ -1,7 +1,7 @@
 -- para saber que tipo es
 create table tipo_componente(
-id_tipo int not null,
-descripcion varchar(30) not null
+id_tipo int not null, --para guardar el tipo
+descripcion varchar(30) not null, --pequeña descricpion
 
 -- lo defino como primary key
 constraint pk_tipo_componente primary key(id_tipo)
