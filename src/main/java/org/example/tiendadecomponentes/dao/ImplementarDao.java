@@ -9,7 +9,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ImplementarDao implements componenteDao{
+public class ImplementarDao implements componenteDao {
 
     private static final int RESISTENCIA = 1;
     private static final int BOBINA = 2;
@@ -19,7 +19,8 @@ public class ImplementarDao implements componenteDao{
     public List<ModeloComponente> obtenerTodos() throws PersistenciaException {
 
         String sql = """
-SELECT id, id_tipo, nombre_componente, estado_componente,
+
+                SELECT id, id_tipo, nombre_componente, estado_componente,
 marca_componente, tipo_componente,
 tipo_encapsulado, valor_resistencia,voltaje,tolerancia
 FROM componente
@@ -87,7 +88,7 @@ ORDER BY id
     @Override
     public void insertar(ModeloComponente modeloComponente) throws PersistenciaException {
         String sql = """
-    INSERT INTO curso (id_tipo, nombre_componente, estado_componente, marca_componente, tipo_componente,
+    INSERT INTO componente(id_tipo, nombre_componente, estado_componente, marca_componente, tipo_componente,
     tipo_encapsulado, valor_resistencia, voltaje,tolerancia)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
     """;
@@ -103,9 +104,9 @@ ORDER BY id
                 ps.setString(4, resistencia.getMarcaComponente());
                 ps.setString(5, resistencia.getTipoEncapsulado());
                 ps.setString(6, resistencia.getTipoEncapsulado());
-                ps.setInt(7,resistencia.getValorResistencia());
-                ps.setInt(8,resistencia.getVoltajeMaximo());
-                ps.setInt(9,resistencia.getTolerancia());
+                ps.setInt(7 ,resistencia.getValorResistencia());
+                ps.setInt(8 ,resistencia.getVoltajeMaximo());
+                ps.setInt(9 ,resistencia.getTolerancia());
             }
             else if (modeloComponente instanceof Bobina bobina) {
                 ps.setInt(1, BOBINA);
@@ -131,13 +132,54 @@ ORDER BY id
             throw new PersistenciaException("No fue posible registrar la flota.", e);
         }
 
-
     }
 
     @Override
     public void actualizar(ModeloComponente modeloComponente) throws PersistenciaException {
+        String sql = """
+                
+UPDATE componente
+SET id_tipo = ?, nombre_componente = ?, estado_componente = ?, marca_componente = ?,
+tipo_componente = ?, tipo_encapsulado = ?,
+valor_resistencia = ?, voltaje = ?, tolerancia = ?
+WHERE id = ?
+""";
 
-    }
+            try (Connection conn = ConexionBD.getConnection();
+                 PreparedStatement ps = conn.prepareStatement(sql,
+                         Statement.RETURN_GENERATED_KEYS)) {
+
+                if (modeloComponente instanceof Resistencia resistencia) {
+                    ps.setInt(1, RESISTENCIA);
+                    ps.setString(2, resistencia.getNombreComponente());
+                    ps.setString(3, resistencia.getEstadoComponente());
+                    ps.setString(4, resistencia.getMarcaComponente());
+                    ps.setString(5, resistencia.getTipoEncapsulado());
+                    ps.setString(6, resistencia.getTipoEncapsulado());
+                    ps.setInt(7, resistencia.getValorResistencia());
+                    ps.setInt(8, resistencia.getVoltajeMaximo());
+                    ps.setInt(9, resistencia.getTolerancia());
+                } else if (modeloComponente instanceof Bobina bobina) {
+                    ps.setInt(1, BOBINA);
+                    ps.setString(2, bobina.getNombreComponente());
+                    ps.setString(3, bobina.getEstadoComponente());
+                    ps.setString(4, bobina.getMarcaComponente());
+                    ps.setString(5, bobina.getTipoComponente());
+                    ps.setString(6, bobina.getTipoEncapsulado());
+                    ps.setNull(7, Types.BOOLEAN);
+                    ps.setInt(8, bobina.getVoltaje());
+                    ps.setInt(9, bobina.getTolerencia());
+                }
+
+                ps.setInt(9, modeloComponente.getId());
+                ps.executeUpdate();
+
+            } catch (SQLException e) {
+                throw new PersistenciaException("No fue posible actualizar los datos de la flota.", e);
+            }
+
+        }
+
 
     @Override
     public void eliminar(int id) throws PersistenciaException {
