@@ -5,10 +5,7 @@ import org.example.tiendadecomponentes.modelo.Bobina;
 import org.example.tiendadecomponentes.modelo.ModeloComponente;
 import org.example.tiendadecomponentes.modelo.Resistencia;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -89,6 +86,51 @@ ORDER BY id
 
     @Override
     public void insertar(ModeloComponente modeloComponente) throws PersistenciaException {
+        String sql = """
+    INSERT INTO curso (id_tipo, nombre_componente, estado_componente, marca_componente, tipo_componente,
+    tipo_encapsulado, valor_resistencia, voltaje,tolerancia)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    """;
+
+        try (Connection conn = ConexionBD.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql,
+                     Statement.RETURN_GENERATED_KEYS)) {
+
+            if (modeloComponente instanceof Resistencia resistencia) {
+                ps.setInt(1, RESISTENCIA);
+                ps.setString(2, resistencia.getNombreComponente());
+                ps.setString(3, resistencia.getEstadoComponente());
+                ps.setString(4, resistencia.getMarcaComponente());
+                ps.setString(5, resistencia.getTipoEncapsulado());
+                ps.setString(6, resistencia.getTipoEncapsulado());
+                ps.setInt(7,resistencia.getValorResistencia());
+                ps.setInt(8,resistencia.getVoltajeMaximo());
+                ps.setInt(9,resistencia.getTolerancia());
+            }
+            else if (modeloComponente instanceof Bobina bobina) {
+                ps.setInt(1, BOBINA);
+                ps.setString(2, bobina.getNombreComponente());
+                ps.setString(3, bobina.getEstadoComponente());
+                ps.setString(4, bobina.getMarcaComponente());
+                ps.setString(5, bobina.getTipoComponente());
+                ps.setString(6, bobina.getTipoEncapsulado());
+                ps.setNull(7, Types.BOOLEAN);
+                ps.setInt(8, bobina.getVoltaje());
+                ps.setInt(9, bobina.getTolerencia());
+            }
+
+            ps.executeUpdate();
+            try (ResultSet keys = ps.getGeneratedKeys()) {
+                if (keys.next()) {
+                    modeloComponente.setId(keys.getInt(1));
+                } else {
+                    throw new SQLException("No se obtuvo el identificador generado de la flota.");
+                }
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("No fue posible registrar la flota.", e);
+        }
+
 
     }
 
