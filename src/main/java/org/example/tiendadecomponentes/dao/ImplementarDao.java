@@ -183,6 +183,14 @@ WHERE id = ?
 
     @Override
     public void eliminar(int id) throws PersistenciaException {
+        String sql = "DELETE FROM componente WHERE id = ?";
+        try (Connection conn = ConexionBD.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new PersistenciaException("No fue posible eliminar la flota.", e);
+        }
 
     }
 }
