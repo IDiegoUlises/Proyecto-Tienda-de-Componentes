@@ -180,7 +180,6 @@ WHERE id = ?
 
         }
 
-
     @Override
     public void eliminar(int id) throws PersistenciaException {
         String sql = "DELETE FROM componente WHERE id = ?";
