@@ -39,7 +39,6 @@ public class HelloController {
 
     @FXML private Label lblMensaje;
 
-    /** Registro que se está editando; null cuando el formulario registra uno nuevo. */
     private ModeloComponente enEdicion;
 
     @FXML
@@ -61,7 +60,6 @@ public class HelloController {
         cargarTabla();
     }
 
-    // ---------------------------------------------------------------- acciones
 
     @FXML
     private void onRegistrar() {
@@ -154,7 +152,6 @@ public class HelloController {
         }
     }
 
-    // ---------------------------------------------------------------- apoyo
 
     private void cargarTabla() {
         if (!hayDao()) {
