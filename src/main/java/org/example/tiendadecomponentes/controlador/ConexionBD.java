@@ -6,8 +6,8 @@ import java.sql.SQLException;
 
 public class ConexionBD {
 
-    //cambiar por el nombre de la base de datos la url, modificar mas adelante
-    private static final String URL = "jdbc:mysql://localhost:3306/capacitacion";
+    //cambiar por el nombre, (nota: modificado)
+    private static final String URL = "jdbc:mysql://localhost:3306/tienda";
     private static final String USUARIO = "root";
     private static final String CLAVE = "";
 
