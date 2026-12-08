@@ -136,7 +136,6 @@ ORDER BY id
     @Override
     public void actualizar(ModeloComponente modeloComponente) throws PersistenciaException {
         String sql = """
-                
 UPDATE componente
 SET id_tipo = ?, nombre_componente = ?, estado_componente = ?, marca_componente = ?,
 tipo_componente = ?, tipo_encapsulado = ?,
@@ -153,7 +152,7 @@ WHERE id = ?
                     ps.setString(2, resistencia.getNombreComponente());
                     ps.setString(3, resistencia.getEstadoComponente());
                     ps.setString(4, resistencia.getMarcaComponente());
-                    ps.setString(5, resistencia.getTipoEncapsulado());
+                    ps.setString(5, resistencia.getTipoComponente());
                     ps.setString(6, resistencia.getTipoEncapsulado());
                     ps.setInt(7, resistencia.getValorResistencia());
                     ps.setInt(8, resistencia.getVoltajeMaximo());
@@ -165,12 +164,12 @@ WHERE id = ?
                     ps.setString(4, bobina.getMarcaComponente());
                     ps.setString(5, bobina.getTipoComponente());
                     ps.setString(6, bobina.getTipoEncapsulado());
-                    ps.setNull(7, Types.BOOLEAN);
+                    ps.setNull(7, Types.INTEGER); //porque es entero no boleano
                     ps.setInt(8, bobina.getVoltaje());
                     ps.setInt(9, bobina.getTolerencia());
                 }
 
-                ps.setInt(9, modeloComponente.getId());
+                ps.setInt(10, modeloComponente.getId());
                 ps.executeUpdate();
 
             } catch (SQLException e) {
