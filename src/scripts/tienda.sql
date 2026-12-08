@@ -12,16 +12,21 @@ descripcion varchar(30) not null, -- pequeña descricpion
 constraint pk_tipo_componente primary key(id_tipo)
 );
 
+-- agregar las tablas porque estan enlazadas
+INSERT INTO tipo_componente (id_tipo, descripcion) VALUES
+(1, 'Resistencia'),
+(2, 'Bobina');
+
 -- para guardar la tabla que incluye los componentes
 create table componente(
 id int not null AUTO_INCREMENT,
 id_tipo int not null,
-nombre_componente varchar(15) not null,
-estado_componente varchar(15) not null,
-marca_componente varchar(15) not null,
-tipo_componente varchar(15) not null,
-tipo_encapsulado varchar(15) not null,
-valor_resistencia int not null,
+nombre_componente varchar(35) not null,
+estado_componente varchar(35) not null,
+marca_componente varchar(35) not null,
+tipo_componente varchar(35) not null,
+tipo_encapsulado varchar(35) not null,
+valor_resistencia int null,
 voltaje int not null,
 tolerancia int not null,
 
