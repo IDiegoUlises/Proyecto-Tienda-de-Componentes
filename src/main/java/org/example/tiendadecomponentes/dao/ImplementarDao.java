@@ -19,8 +19,7 @@ public class ImplementarDao implements componenteDao {
     public List<ModeloComponente> obtenerTodos() throws PersistenciaException {
 
         String sql = """
-
-                SELECT id, id_tipo, nombre_componente, estado_componente,
+SELECT id, id_tipo, nombre_componente, estado_componente,
 marca_componente, tipo_componente,
 tipo_encapsulado, valor_resistencia,voltaje,tolerancia
 FROM componente
