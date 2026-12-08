@@ -12,7 +12,7 @@ private String marcaComponente;
 
 private int id;
 
-    public ModeloComponente(String estadoComponente, String marcaComponente) {
+    public ModeloComponente(String estadoComponente, String marcaComponente, String tipoComponente, String nombreComponente) {
         this.estadoComponente = estadoComponente;
         this.marcaComponente = marcaComponente;
         this.nombreComponente = nombreComponente;
